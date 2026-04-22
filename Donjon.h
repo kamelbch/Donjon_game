@@ -34,10 +34,19 @@ private:
     int joueurY=0;
 
     //ici j'ajoute une sortie 
-    int sortieX;
+    int sortieX =1;
     int sortieY = 1; //valeur par defaut au cas ou il trouve pas la sortie 
     
 public:
+
+
+int getJoueurX(){ return joueurX;}
+int getJoueurY(){return joueurY;}
+int getSortieX(){return sortieX;}
+int getSortieY(){return sortieY;} 
+int getHauteur() {return (int)grille.size();}
+int getLargeur() {return (int)grille[0].size();}
+char getCase(int i, int j) { return grille[i][j]->afficher();}
 
 
 //ici j'ajoute un destrcteur pour liberer la memoir
@@ -185,7 +194,7 @@ void genererLabyrinthe(int x , int y){
     }
 
 
-    
+
 
     // =========================================================
     // ✅ NOUVEAU : BFS — algorithme principal
@@ -324,13 +333,21 @@ void deplacer(char direction){
                 else if(montrerChemin) {
                     // On vérifie si cette case fait partie du chemin
                     bool surChemin = false;
-                    for(auto& p : chemin) {
+                    for(pair<int,int>& p : chemin) {
                         if(p.first == i && p.second == j) {
                             surChemin = true;
                             break;
                         }
                     }
-                    cout << (surChemin ? '.' : grille[i][j]->afficher());
+
+                    if (surChemin){
+                        cout<< '.';
+                    }
+                    else {
+                        cout<< grille[i][j]->afficher();
+                    }
+                    
+            
                 }
                 else {
                     cout << grille[i][j]->afficher();
@@ -351,8 +368,10 @@ void deplacer(char direction){
         }
     }
 
+};
 
-    // =========================================================
+
+// =========================================================
     // ✅ NOUVEAU : surcharge de l'opérateur 
     // =========================================================
     // La prof demande la surcharge d'opérateurs.
@@ -363,21 +382,19 @@ void deplacer(char direction){
     // 'ostream& os' = le flux de sortie (cout, fichier, etc.)
     // on retourne os pour pouvoir chaîner : cout << d << "fin"
     // =========================================================
-    friend ostream& operator<<(ostream& os, Donjon& donjon) {
-        for(int i = 0; i < (int)donjon.grille.size(); i++) {
-            for(int j = 0; j < (int)donjon.grille[i].size(); j++) {
-                if(i == donjon.joueurX && j == donjon.joueurY)
+    ostream& operator<<(ostream& os, Donjon& donjon) {
+        for(int i = 0; i < donjon.getHauteur(); i++) {
+            for(int j = 0; j < donjon.getLargeur(); j++) {
+                if(i == donjon.getJoueurX() && j == donjon.getJoueurY())
                     os << "@";
-                else if(i == donjon.sortieX && j == donjon.sortieY)
+                else if(i == donjon.getSortieX() && j == donjon.getSortieY())
                     os << "S";
                 else
-                    os << donjon.grille[i][j]->afficher();
+                    os << donjon.getCase(i,j);
             }
             os << "\n";
         }
         return os;
     }
-};
-
 
 #endif
