@@ -8,8 +8,7 @@ int main() {
     Donjon d;
     d.generer(21, 11);
 
-    // Sauvegarde le donjon genere dans un fichier .txt
-    // avant que le joueur ne modifie les cases (tresors ramasses, etc.)
+    //sauvegarde du donjon dans un fichier .txt
     d.sauvegarder("donjon.txt");
 
     Aventurier joueur(d.getJoueurX(), d.getJoueurY());

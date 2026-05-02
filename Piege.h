@@ -4,8 +4,20 @@
 #include "Case.h"
 
 class Piege : public Case {
-public:
-    char afficher() {
+    
+    private:
+    int degats;
+
+    public:
+    Piege(int d=15){
+        degats=d;
+    }
+
+    int getDegats(){
+        return degats;
+    }
+
+    char afficher(){
         return 'T';
     }
 };
