@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #fdfefe
+skinparam activityBackgroundColor #ecf0f1
+skinparam activityBorderColor #2c3e50
+skinparam activityFontSize 11
+skinparam arrowColor #2980b9
+skinparam activityDiamondBackgroundColor #d6eaf8
+skinparam activityDiamondBorderColor #2980b9
+
+start
+
+:depart = (joueurX, joueurY)\narrivee = (sortieX, sortieY);
+:Initialiser file (queue) vide;
+:Initialiser visite[][]  = false;
+:Initialiser parent[][] = {-1,-1};
+:Enfiler depart dans file;
+:visite[depart] = true;
+
+while (file non vide ?) is (oui)
+    :courant = defiler();
+
+    if (courant == arrivee ?) then (oui)
+        partition "reconstruireChemin()" {
+            :courant = arrivee;
+            while (courant != depart ?) is (oui)
+                :Ajouter courant au chemin;
+                :courant = parent[courant];
+            endwhile
+            :Ajouter depart;
+            :Inverser le chemin;
+        }
+        :Retourner chemin;
+        stop
+    else (non)
+        :Pour chaque voisin v\n(4 directions);
+
+        if (v dans bornes ?\net non visite ?\net v != '#' ?) then (oui)
+            :visite[v] = true;
+            :parent[v] = courant;
+            :Enfiler v;
+        else (non)
+            :Ignorer v;
+        endif
+    endif
+endwhile (non)
+
+:Retourner chemin vide\n(aucun chemin trouvé);
+
+stop
+@enduml

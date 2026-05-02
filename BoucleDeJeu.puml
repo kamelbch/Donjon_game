@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor #fdfefe
+skinparam activityBackgroundColor #ecf0f1
+skinparam activityBorderColor #2c3e50
+skinparam activityFontSize 11
+skinparam arrowColor #2980b9
+skinparam activityDiamondBackgroundColor #d5e8d4
+skinparam activityDiamondBorderColor #27ae60
+
+start
+
+:Créer Donjon;
+:generer(largeur, hauteur);
+:sauvegarder("donjon.txt");
+:Créer Aventurier(startX, startY);
+
+while (estVivant() ?) is (oui)
+    :setJoueurPos(x, y);
+    :afficher() le donjon;
+    :afficherStatut();
+    :Lire input clavier;
+
+    if (input == 'p' ?) then (oui)
+        :trouverChemin() BFS;
+        :afficher chemin en '.';
+    else (non)
+        :Calculer (newX, newY)\nselon direction;
+
+        if (hors grille ?) then (oui)
+            :ignorer;
+        else (non)
+            if (case == '#' ?) then (oui)
+                :ignorer;
+            else (non)
+                :casePtr = getCasePtr(newX, newY);
+                :avance = resoudreCase(casePtr);
+
+                if (avance ?) then (oui)
+                    :deplacer(newX, newY);
+                    :casesVisitees++;
+                else (non)
+                    :joueur reste sur place;
+                endif
+
+                if (x == sortieX\n&& y == sortieY ?) then (oui)
+                    :Afficher VICTOIRE;
+                    :afficherStatsFinales();
+                    stop
+                endif
+            endif
+        endif
+    endif
+endwhile (non)
+
+:Afficher GAME OVER;
+:afficherStatsFinales();
+
+stop
+@enduml

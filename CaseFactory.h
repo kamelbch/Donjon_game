@@ -22,22 +22,22 @@ public:
             return new Mur();   //si type == mur on cree un mur
         }
         else if (type == PASSAGE){
-            return new Passage();
+            return new Passage(); //si type == passage on cree un passage
         }
         else if (type == TRESOR){
-            return new Tresor();
+            return new Tresor();  //si type == tresor on cree un tresor
         }
         else if (type == MONSTRE){
-            return new Monstre();
+            return new Monstre();  //si type == monstre on cree un monstre
         }
         else if (type == PIEGE){
-            return new Piege();
+            return new Piege(); //si type == piege on cree un piege
         }
 
         return nullptr;
     }
 
-    //quand dans grille[i][j]= casefactory:: creecase(MUR); alors elle revient vers if (type ==MUR){
+    //quand on est dans grille[i][j]= casefactory:: creecase(MUR); alors elle revient vers if (type ==MUR){
     //return new Mur()}   le mur est stocké dans la grille  car le mur herite de case
 };
 

@@ -1,0 +1,88 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+skinparam classBackgroundColor #ecf0f1
+skinparam classHeaderBackgroundColor #2c3e50
+skinparam classFontColor white
+skinparam classArrowColor #2c3e50
+skinparam classBorderColor #2c3e50
+
+abstract class Case {
+    + {abstract} afficher() : char
+    + ~Case()
+}
+
+class Mur {
+    + afficher() : char
+}
+
+class Passage {
+    + afficher() : char
+}
+
+class Tresor {
+    - valeur : int
+    + afficher() : char
+}
+
+class Monstre {
+    - pv : int
+    + afficher() : char
+}
+
+class Piege {
+    - degats : int
+    + afficher() : char
+}
+
+class CaseFactory {
+    + {static} creerCase(TypeCase) : Case*
+}
+
+class Donjon {
+    - grille : vector<vector<Case*>>
+    - joueurX : int
+    - joueurY : int
+    - sortieX : int
+    - sortieY : int
+    + generer(l:int, h:int)
+    + afficher()
+    + trouverChemin() : vector<pair<int,int>>
+    + placerElements()
+    + sauvegarder(f:string)
+    + setJoueurPos(x:int, y:int)
+    + getCasePtr(i:int, j:int) : Case*
+    + setCase(i:int, j:int, TypeCase)
+}
+
+class Aventurier {
+    - x : int
+    - y : int
+    - pv : int
+    - pvMax : int
+    - inventaire : map<string,int>
+    - casesVisitees : int
+    - tempsDebut : time_t
+    + deplacer(nx:int, ny:int)
+    + resoudreCase(c:Case*, nx:int, ny:int, d:Donjon&) : bool
+    + estVivant() : bool
+    + afficherStatut()
+    + afficherStatsFinales()
+    + boucleDeJeu(d:Donjon&)
+}
+
+Case <|-- Mur
+Case <|-- Passage
+Case <|-- Tresor
+Case <|-- Monstre
+Case <|-- Piege
+
+CaseFactory ..> Case : <<crée>>
+
+Donjon o-- Case : grille 1..*
+Donjon ..> CaseFactory : <<utilise>>
+
+Aventurier ..> Donjon : <<utilise>>
+
+@enduml

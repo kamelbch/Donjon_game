@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #fdfefe
+skinparam activityBackgroundColor #ecf0f1
+skinparam activityBorderColor #2c3e50
+skinparam activityFontSize 11
+skinparam arrowColor #8e44ad
+skinparam activityDiamondBackgroundColor #e8daef
+skinparam activityDiamondBorderColor #8e44ad
+
+start
+
+:Remplir toute la grille\nde MUR via CaseFactory;
+:Appeler genererLabyrinthe(1, 1);
+
+partition "genererLabyrinthe(x, y)" {
+    :Remplacer grille[x][y]\npar PASSAGE;
+    :Créer tableau directions\n{N, S, E, O} mélangé\naléatoirement;
+
+    while (il reste des directions ?) is (oui)
+        :Calculer voisin (nx, ny)\nà 2 cases de distance;
+
+        if (dans les bornes ?\net grille[nx][ny] == '#' ?) then (oui)
+            :Casser le mur\nentre (x,y) et (nx,ny)\n→ PASSAGE;
+            :Appel récursif\ngenererLabyrinthe(nx, ny);
+        else (non)
+            :Ignorer cette direction;
+        endif
+    endwhile (non)
+
+    :Retour arrière\n(backtrack automatique\nvia la pile d'appels);
+}
+
+:poserEntree() → (1,1);
+:poserSortie() → dernière\nligne, dernière colonne libre;
+:placerElements()\ntresors / monstres / pieges;
+
+stop
+@enduml
